@@ -1,7 +1,7 @@
 {
   "id": "bpmn-plugin",
   "name": "BPMN",
-  "version": "8.0.0",
+  "version": "8.0.1",
   "minAppVersion": "1.13.0",
   "description": "Viewing / editing / simulating BPMNs.",
   "author": "JoLeaf",

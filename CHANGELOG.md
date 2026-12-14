@@ -2,6 +2,12 @@
 
 All changes to this plugin are listed here.
 
+## 8.0.1 (2026-12-14)
+
+### Updated
+
+- Bump bpmn-js to 18.33.1
+
 ## 8.0.0 (2026-08-29)
 
 ### Breaking Change

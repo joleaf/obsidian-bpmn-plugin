@@ -1,0 +1,13 @@
+{
+  "opendiagram_by_default": true,
+  "showzoom_by_default": true,
+  "enablepanzoom_by_default": true,
+  "height_by_default": 200,
+  "force_white_background_by_default": true,
+  "enable_token_simulator": false,
+  "enable_simulation_heatmap": true,
+  "enable_minimap": true,
+  "enable_grid": true,
+  "enable_sketchy": true,
+  "enable_zeebe_properties": false
+}
