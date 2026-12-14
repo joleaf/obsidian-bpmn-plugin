@@ -98,7 +98,7 @@ const bpmnBlockAutocompletion = [
 ];
 
 export default class ObsidianBPMNPlugin extends Plugin {
-    settings: ObsidianBpmnPluginSettings;
+    settings!: ObsidianBpmnPluginSettings;
 
     async onload() {
         // Add settings
@@ -121,7 +121,7 @@ export default class ObsidianBPMNPlugin extends Plugin {
         // Add code block extension
         this.registerMarkdownCodeBlockProcessor("bpmn", async (src, el, ctx) => {
             // Get Parameters
-            let parameters: BpmnNodeParameters | null = null;
+            let parameters: BpmnNodeParameters | null;
             try {
                 parameters = this.readParameters(src);
             } catch (e) {
@@ -133,7 +133,7 @@ export default class ObsidianBPMNPlugin extends Plugin {
         });
         // Add ![[]] embedding
         this.registerMarkdownPostProcessor((el: HTMLElement, ctx: MarkdownPostProcessorContext) => {
-            const embeds = el.querySelectorAll(".internal-embed");
+            const embeds = el.querySelectorAll<HTMLElement>(".internal-embed");
             embeds.forEach((embed: HTMLElement) => {
                 void this.renderBpmnEmbed(el, ctx, embed);
             });
@@ -206,7 +206,7 @@ export default class ObsidianBPMNPlugin extends Plugin {
         if (!src || !src.endsWith(".bpmn")) return;
         const file = this.app.vault.getAbstractFileByPath(src);
         if (!(file instanceof TFile)) return;
-        let parameters: BpmnNodeParameters | null = null;
+        let parameters: BpmnNodeParameters | null;
         try {
             parameters = this.readParameters("url: " + file.path);
         } catch (e) {
@@ -316,7 +316,7 @@ export default class ObsidianBPMNPlugin extends Plugin {
     }
 
     private readParameters(yamlString: string) {
-        if (yamlString.contains("[[") && !yamlString.contains('"[[')) {
+        if (yamlString.includes("[[") && !yamlString.includes('"[[')) {
             yamlString = yamlString.replace("[[", '"[[');
             yamlString = yamlString.replace("]]", ']]"');
         }

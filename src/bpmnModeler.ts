@@ -18,10 +18,10 @@ import type {Canvas, CommandStack, ElementRegistry} from "diagram-js";
 export const VIEW_TYPE_BPMN = "bpmn-view";
 
 export class BpmnModelerView extends TextFileView {
-    bpmnXml: string;
-    bpmnDiv: HTMLElement;
-    bpmnModeler: Modeler;
-    intervalId: number;
+    bpmnXml!: string;
+    bpmnDiv!: HTMLElement;
+    bpmnModeler!: Modeler;
+    intervalId!: number;
 
     constructor(
         public leaf: WorkspaceLeaf,
